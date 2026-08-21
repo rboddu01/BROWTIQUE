@@ -1,7 +1,23 @@
 # Adding your real photos
 
 Right now the site shows styled placeholder boxes instead of photos, so it works
-immediately with no missing-image errors. When you're ready to add real photos:
+immediately with no missing-image errors.
+
+## Getting photos from your Google Business Profile
+
+Since you already have photos on your Google Maps listing, the easiest source is
+Google Business Profile (not scraping the Maps page itself — those image URLs are
+private/signed and break quickly, and some may have been uploaded by customers
+rather than you):
+
+1. Go to [business.google.com](https://business.google.com) and sign in with the
+   account that manages "PUSHPA'S BROWTIQUE (Women's Threading Only)".
+2. Click **Photos** in the left menu.
+3. Open any photo you uploaded yourself and click the **download** icon (they're
+   yours to reuse). Skip photos posted by customers unless you have their permission.
+4. Save the downloaded files into this `images/` folder using the names below.
+
+## File names the site expects
 
 1. Save your photo files into this `images/` folder using these exact names:
 

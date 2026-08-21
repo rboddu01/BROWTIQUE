@@ -30,10 +30,10 @@
       <a href="#home">Home</a>
       <a href="#services">Services</a>
       <a href="#about">About</a>
-      <a href="#reviews">Reviews</a>
+      <a href="reviews.html">Reviews</a>
       <a href="#contact">Contact</a>
       <a href="#location">Location</a>
-      <a href="#book" class="nav-cta">Book Now</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
     </nav>
   </div>
 </header>
@@ -53,7 +53,7 @@
         threading that's clean, precise, and tailored to your natural brow shape.
       </p>
       <div class="hero-actions">
-        <a href="#book" class="btn btn-primary">Book an Appointment</a>
+        <a href="booking.html" class="btn btn-primary">Book an Appointment</a>
         <a href="#services" class="btn btn-ghost">View Services</a>
       </div>
     </div>
@@ -74,34 +74,61 @@
       <path class="thread-path" d="M5 22 C 55 4, 145 4, 195 22" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
     </svg>
     <p class="section-intro">
-      Eyebrow threading is our specialty and our focus — a precise, thread-based technique
-      for crisp, natural-looking shape with no chemicals and minimal irritation.
+      Every service here is eyebrow and facial threading — a precise, thread-based
+      technique with no chemicals or wax. Services are for women only.
     </p>
 
-    <div class="services-grid">
+    <!-- Shared heart clip-path used by every service card below -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+      <defs>
+        <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+          <path d="M0.5,0.97 C0.08,0.68 -0.08,0.38 0.13,0.16 C0.28,0 0.44,0.04 0.5,0.22 C0.56,0.04 0.72,0 0.87,0.16 C1.08,0.38 0.92,0.68 0.5,0.97 Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="services-grid services-grid--hearts">
       <div class="service-card service-card--featured">
-        <span class="service-tag">Signature Service</span>
+        <span class="service-tag">Primary</span>
         <h3>Eyebrow Threading</h3>
-        <p>Full shape and clean-up using traditional cotton-thread technique — precise, hygienic, and gentle on the skin.</p>
-        <p class="service-price">[$ Price placeholder]</p>
-      </div>
-      <div class="service-card">
-        <h3>Brow Shaping &amp; Design</h3>
-        <p>Custom shape consultation to find the arch that best complements your face.</p>
-        <p class="service-price">[$ Price placeholder]</p>
-      </div>
-      <div class="service-card">
-        <h3>Upper Lip Threading</h3>
-        <p>Quick, precise threading for the upper lip area.</p>
-        <p class="service-price">[$ Price placeholder]</p>
+        <p class="service-price">$10</p>
       </div>
       <div class="service-card">
         <h3>Full Face Threading</h3>
-        <p>Complete facial threading service for a smooth, clean finish.</p>
-        <p class="service-price">[$ Price placeholder]</p>
+        <p class="service-price">$30</p>
+      </div>
+      <div class="service-card">
+        <h3>Forehead Threading</h3>
+        <p class="service-price">From $6</p>
+      </div>
+      <div class="service-card">
+        <h3>Sides Threading</h3>
+        <p class="service-price">From $6</p>
+      </div>
+      <div class="service-card">
+        <h3>Upper Lip Threading</h3>
+        <p class="service-price">From $6</p>
+      </div>
+      <div class="service-card">
+        <h3>Chin Threading</h3>
+        <p class="service-price">From $6</p>
       </div>
     </div>
-    <p class="services-note">Add, remove, or edit services and prices directly in <code>index.html</code>.</p>
+    <p class="services-note">Services and pricing sourced from this business's Google Business Profile — all threading services are for women only. Edit directly in <code>index.html</code> as prices change.</p>
+
+    <!-- ---- Business Hours ---- -->
+    <div class="hours-block">
+      <h3>Business Hours</h3>
+      <ul class="hours-list">
+        <li><span>Sunday</span><span>9:00 AM–5:00 PM</span></li>
+        <li><span>Monday</span><span>9:00 AM–5:00 PM</span></li>
+        <li class="hours-closed"><span>Tuesday</span><span>Closed</span></li>
+        <li class="hours-closed"><span>Wednesday</span><span>Closed</span></li>
+        <li class="hours-closed"><span>Thursday</span><span>Closed</span></li>
+        <li><span>Friday</span><span>9:00 AM–5:00 PM</span></li>
+        <li><span>Saturday</span><span>9:00 AM–5:00 PM</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ================= ABOUT ================= -->
@@ -139,35 +166,38 @@
     </svg>
 
     <p class="placeholder-callout">
-      ⚠️ The reviews below are <strong>sample placeholders</strong> for layout purposes only —
-      they are not real customer reviews. Replace them with your actual Google Reviews before publishing.
+      These are real excerpts from this business's Google Maps listing (reviewer
+      names weren't available from the source, so they're shown without names).
     </p>
 
     <div class="reviews-grid">
       <article class="review-card">
-        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"[Sample placeholder review text — replace with a real client review.]"</p>
-        <p class="review-author">— Sample Reviewer, Google Reviews (placeholder)</p>
+        <div class="review-stars" aria-label="Reviewed on Google">★★★★★</div>
+        <p>"My eyebrow threading was done perfectly."</p>
+        <p class="review-author">— Google Reviews (name not available)</p>
       </article>
       <article class="review-card">
-        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"[Sample placeholder review text — replace with a real client review.]"</p>
-        <p class="review-author">— Sample Reviewer, Google Reviews (placeholder)</p>
+        <div class="review-stars" aria-label="Reviewed on Google">★★★★★</div>
+        <p>A customer wrote that Pushpa's threading was precise and gentle, and left their brows looking amazing.</p>
+        <p class="review-author">— Google Reviews (name not available)</p>
       </article>
       <article class="review-card">
-        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <p>"[Sample placeholder review text — replace with a real client review.]"</p>
-        <p class="review-author">— Sample Reviewer, Google Reviews (placeholder)</p>
+        <div class="review-stars" aria-label="Reviewed on Google">★★★★★</div>
+        <p>"Pushpa was so kind and did an amazing job on my brows!"</p>
+        <p class="review-author">— Google Reviews (name not available)</p>
       </article>
     </div>
-    <a href="#" class="google-reviews-link">[Link to your real Google Business Profile reviews here]</a>
+    <a href="reviews.html" class="google-reviews-link">See all reviews →</a>
   </section>
 
   <!-- ================= BOOK CTA ================= -->
   <section id="book" class="section book-cta">
     <h2>Ready to book your appointment?</h2>
     <p>[Placeholder: Add your online booking link here, or list the phone number / method clients should use to book.]</p>
-    <a href="tel:+10000000000" class="btn btn-primary">Call [Phone Number Placeholder]</a>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="booking.html" class="btn btn-primary">Book Online</a>
+      <a href="tel:+19166738741" class="btn btn-ghost" style="border-color: var(--ivory); color: var(--ivory);">Call +1-916-673-8741</a>
+    </div>
   </section>
 
   <!-- ================= CONTACT ================= -->
@@ -181,7 +211,7 @@
     <div class="contact-grid">
       <div class="contact-item">
         <h3>Phone</h3>
-        <p>[Phone Number Placeholder]</p>
+        <p>+1-916-673-8741</p>
       </div>
       <div class="contact-item">
         <h3>Address</h3>
@@ -190,9 +220,8 @@
       <div class="contact-item">
         <h3>Hours</h3>
         <p>
-          [Mon–Fri: Hours Placeholder]<br>
-          [Saturday: Hours Placeholder]<br>
-          [Sunday: Hours Placeholder]
+          Sun, Mon, Fri, Sat: 9:00 AM–5:00 PM<br>
+          Tue, Wed, Thu: Closed
         </p>
       </div>
       <div class="contact-item">
@@ -221,7 +250,7 @@
       </iframe>
     </div>
     <p class="map-address">9905 E Tillman Ave, Mesa, AZ 85212 &middot; Eastmark neighborhood</p>
-    <a href="https://www.google.com/maps/place/PUSHPA'S+BROWTIQUE(WOMEN'S+THREADING+ONLY)/@33.3085976,-111.6217499,17z/data=!3m1!4b1!4m6!3m5!1s0x8b97ed40c08db051:0x3c493c00e780083b!8m2!3d33.3085976!4d-111.619175" target="_blank" rel="noopener" class="google-reviews-link">View on Google Maps &amp; leave a review</a>
+    <a href="https://maps.app.goo.gl/wtuTQ6qUaW8a1vty9" target="_blank" rel="noopener" class="google-reviews-link">View on Google Maps &amp; leave a review</a>
   </section>
 
 </main>
