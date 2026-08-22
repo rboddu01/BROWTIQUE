@@ -57,13 +57,6 @@
         <a href="#services" class="btn btn-ghost">View Services</a>
       </div>
     </div>
-
-    <div class="hero-image placeholder-box" aria-label="Placeholder for salon or brow photo">
-      <div class="placeholder-content">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M3 16l5-4 4 3 5-5 4 4"/></svg>
-        <p>Replace with hero photo<br><span>images/hero.jpg — 1200×1400px recommended</span></p>
-      </div>
-    </div>
   </section>
 
   <!-- ================= SERVICES ================= -->
@@ -117,28 +110,45 @@
     <p class="services-note">Services and pricing sourced from this business's Google Business Profile — all threading services are for women only. Edit directly in <code>index.html</code> as prices change.</p>
 
     <!-- ---- Business Hours ---- -->
-    <div class="hours-block">
+    <div class="hours-panel">
       <h3>Business Hours</h3>
-      <ul class="hours-list">
-        <li><span>Sunday</span><span>9:00 AM–5:00 PM</span></li>
-        <li><span>Monday</span><span>9:00 AM–5:00 PM</span></li>
-        <li class="hours-closed"><span>Tuesday</span><span>Closed</span></li>
-        <li class="hours-closed"><span>Wednesday</span><span>Closed</span></li>
-        <li class="hours-closed"><span>Thursday</span><span>Closed</span></li>
-        <li><span>Friday</span><span>9:00 AM–5:00 PM</span></li>
-        <li><span>Saturday</span><span>9:00 AM–5:00 PM</span></li>
-      </ul>
+      <p id="openStatus" class="open-status">Checking hours…</p>
+      <div class="hours-strip">
+        <div class="hours-chip" data-weekday="0">
+          <span class="chip-day">Sun</span>
+          <span class="chip-time">9–5</span>
+        </div>
+        <div class="hours-chip" data-weekday="1">
+          <span class="chip-day">Mon</span>
+          <span class="chip-time">9–5</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="2">
+          <span class="chip-day">Tue</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="3">
+          <span class="chip-day">Wed</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="4">
+          <span class="chip-day">Thu</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip" data-weekday="5">
+          <span class="chip-day">Fri</span>
+          <span class="chip-time">9–5</span>
+        </div>
+        <div class="hours-chip" data-weekday="6">
+          <span class="chip-day">Sat</span>
+          <span class="chip-time">9–5</span>
+        </div>
+      </div>
+      <p class="hours-full">Open Sun, Mon, Fri &amp; Sat — 9:00 AM to 5:00 PM &middot; Closed Tue–Thu</p>
     </div>
   </section>
 
   <!-- ================= ABOUT ================= -->
-  <section id="about" class="section about">
-    <div class="about-image placeholder-box" aria-label="Placeholder for owner or studio photo">
-      <div class="placeholder-content">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-        <p>Replace with owner / studio photo<br><span>images/about.jpg — 800×1000px recommended</span></p>
-      </div>
-    </div>
+  <section id="about" class="section about about--no-image">
     <div class="about-content">
       <p class="section-eyebrow">About Us</p>
       <h2>Meet Pushpa</h2>
@@ -224,13 +234,6 @@
           Tue, Wed, Thu: Closed
         </p>
       </div>
-      <div class="contact-item">
-        <h3>Follow Us</h3>
-        <div class="social-links">
-          <a href="#" aria-label="Instagram (placeholder link)">Instagram [placeholder]</a>
-          <a href="#" aria-label="Facebook (placeholder link)">Facebook [placeholder]</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -250,6 +253,19 @@
       </iframe>
     </div>
     <p class="map-address">9905 E Tillman Ave, Mesa, AZ 85212 &middot; Eastmark neighborhood</p>
+
+    <div class="location-widgets">
+      <div class="widget-card" id="weatherWidget">
+        <p class="widget-label">Weather at the studio</p>
+        <p id="weatherReading" class="widget-reading">Loading current weather…</p>
+      </div>
+      <div class="widget-card widget-card--directions">
+        <p class="widget-label">Coming from somewhere?</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=9905+E+Tillman+Ave,+Mesa,+AZ+85212" target="_blank" rel="noopener" class="btn btn-primary widget-btn">Get live driving directions</a>
+        <p class="widget-hint">Opens Google Maps with turn-by-turn directions and current drive time from your location.</p>
+      </div>
+    </div>
+
     <a href="https://maps.app.goo.gl/wtuTQ6qUaW8a1vty9" target="_blank" rel="noopener" class="google-reviews-link">View on Google Maps &amp; leave a review</a>
   </section>
 
