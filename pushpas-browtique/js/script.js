@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // NOTE: this is a static site with no backend, so "submitting" the form
   // opens the visitor's email app with a pre-filled message instead of
   // saving to a database. Replace STUDIO_EMAIL with the real inbox to use.
-  const STUDIO_EMAIL = 'appointments@pushpasbrowtique.example';
+  const STUDIO_EMAIL = 'rboddu02@gmail.com';
+  const STUDIO_PHONE = '+19166738741';
 
   const bookingForm = document.getElementById('bookingForm');
   const dateInput = document.getElementById('date');
@@ -100,8 +101,61 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = mailtoLink;
 
       formStatus.textContent = 'Opening your email app to send this request…';
+
+      // Offer a follow-up text message too — sms: links can't be fired
+      // automatically alongside mailto:, so this is a second manual step.
+      const textFollowup = document.getElementById('textFollowup');
+      const textLink = document.getElementById('textLink');
+      if (textFollowup && textLink) {
+        const smsBody = `Appointment request from ${name} (${phone}): ${service}, ${date} ${time}. ${notes !== '(none)' ? 'Notes: ' + notes : ''}`;
+        // sms: URI format varies slightly by platform; this works on iOS and Android
+        textLink.href = `sms:${STUDIO_PHONE}?body=${encodeURIComponent(smsBody)}`;
+        textFollowup.hidden = false;
+      }
     });
   }
+
+  // ---- Rebooking reminders (adds an event to the visitor's own calendar) ----
+  const reminderButtons = document.querySelectorAll('.reminder-btn');
+  const reminderStatus = document.getElementById('reminderStatus');
+
+  reminderButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dateVal = dateInput ? dateInput.value : '';
+
+      if (!dateVal) {
+        reminderStatus.textContent = 'Pick your appointment date above first, then choose a reminder.';
+        return;
+      }
+
+      const days = parseInt(btn.dataset.days, 10);
+      const apptDate = new Date(dateVal + 'T00:00:00');
+      const reminderDate = new Date(apptDate);
+      reminderDate.setDate(reminderDate.getDate() + days);
+
+      const toGCalDate = (d) => {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}${m}${day}`;
+      };
+
+      const startStr = toGCalDate(reminderDate);
+      const nextDay = new Date(reminderDate);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const endStr = toGCalDate(nextDay);
+
+      const calUrl =
+        'https://www.google.com/calendar/render?action=TEMPLATE' +
+        `&text=${encodeURIComponent("Time to rebook at Pushpa's Browtique!")}` +
+        `&dates=${startStr}/${endStr}` +
+        `&details=${encodeURIComponent('Reminder to book your next threading appointment. Call +1-916-673-8741 or visit the booking page.')}` +
+        `&location=${encodeURIComponent('9905 E Tillman Ave, Mesa, AZ 85212')}`;
+
+      window.open(calUrl, '_blank', 'noopener');
+      reminderStatus.textContent = `Opening a calendar event for your ${days}-day reminder…`;
+    });
+  });
 
   // ---- Business hours: live open/closed status (Arizona time) ----
   // Arizona (Mesa) doesn't observe daylight saving, so we compute the

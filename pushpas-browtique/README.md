@@ -33,17 +33,29 @@ double-clicking also works, but a local server is recommended.
 
 ## About the booking page
 
-`booking.html` is a plain HTML form — there's no backend, so it can't save
-appointments to a calendar directly. When submitted, it opens the visitor's email app
-with their request pre-filled, addressed to a placeholder email
-(`appointments@pushpasbrowtique.example`). To make this work for real:
+`booking.html` is a plain HTML form — there's no backend, so it can't notify anyone
+automatically on its own. Here's exactly what it does instead:
 
-1. Open `js/script.js` and find the line `const STUDIO_EMAIL = ...` near the bottom.
-2. Replace the placeholder with the studio's real email address.
+- **Email**: submitting opens the visitor's email app with a message pre-filled and
+  addressed to `rboddu02@gmail.com`. They still have to tap send — a static site
+  can't send email by itself. To change the address, edit `const STUDIO_EMAIL` near
+  the top of the booking-form section in `js/script.js`.
+- **Text message**: after submitting, a second button appears ("Open Text Message")
+  that opens the visitor's own messaging app pre-filled and addressed to the studio's
+  number. Same limitation — they have to tap send themselves. This mainly works on
+  phones; desktop browsers usually have no default SMS app to open.
+- **Rebooking reminders**: three buttons (15 days / 20 days / 1 month) add an event
+  to the *visitor's own* calendar (Google Calendar) that many days after their chosen
+  appointment date, prompting them to rebook. This isn't a notification sent to you —
+  it's a courtesy reminder placed on their calendar, and only works once they've
+  picked a date in the form above.
 
-For true real-time booking (calendar availability, automatic confirmations, texted
-reminders), connect a free or low-cost tool like **Square Appointments**, **Setmore**,
-or **Calendly** — any of those let you embed a booking widget or link into this page.
+None of this reaches you automatically the instant someone submits — that would need
+a form backend (e.g. **Formspree** or **EmailJS** for auto-sent email) and, for real
+SMS, a paid API like **Twilio**. The simplest fix for all of this at once is usually
+a dedicated scheduling tool — **Square Appointments**, **Setmore**, or **Calendly** —
+which already includes live availability, automatic email/SMS confirmations, and
+built-in reminders.
 
 ## About the reviews page
 

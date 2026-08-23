@@ -47,8 +47,9 @@
     </svg>
     <p class="section-intro">
       Fill out the form below and it will open your email app with your request ready to
-      send to the studio. This site doesn't have live online booking yet — see the note
-      at the bottom of the page for what that would take.
+      send to the studio, plus an option to text the studio too. This site doesn't have
+      live online booking yet — see the note at the bottom of the page for what that
+      would take.
     </p>
   </section>
 
@@ -129,28 +130,55 @@
       </div>
 
       <p class="form-disclaimer">
-        [Placeholder: This form currently opens your email app with a pre-filled message
-        addressed to <strong>appointments@pushpasbrowtique.example</strong> — replace that
-        address in <code>js/script.js</code> with the studio's real email.]
+        Submitting opens your email app with a message pre-filled and addressed to
+        the studio (<strong>rboddu02@gmail.com</strong>). Since this is a static site with
+        no backend, it can't send the email or text automatically on its own — your email
+        and/or messaging app has to actually hit send.
       </p>
 
       <button type="submit" class="btn btn-primary form-submit">Request Appointment</button>
 
       <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+
+      <div id="textFollowup" class="text-followup" hidden>
+        <p>Want to also notify the studio by text?</p>
+        <a id="textLink" href="#" class="btn btn-ghost">Open Text Message</a>
+      </div>
     </form>
 
     <div class="booking-alt">
       <h2>Prefer to book another way?</h2>
       <p>You can also reach the studio directly:</p>
       <a href="tel:+19166738741" class="btn btn-ghost">Call +1-916-673-8741</a>
+      <a href="sms:+19166738741" class="btn btn-ghost">Text Us</a>
+      <a href="https://wa.me/19166738741" target="_blank" rel="noopener" class="btn btn-ghost btn-whatsapp">WhatsApp Us</a>
       <a href="https://maps.app.goo.gl/wtuTQ6qUaW8a1vty9" target="_blank" rel="noopener" class="btn btn-ghost">Message via Google Maps</a>
+    </div>
+
+    <div class="reminder-block">
+      <h2>Set a reminder for your next visit</h2>
+      <p>
+        Pick your appointment date above first, then choose when you'd like a reminder —
+        it'll add an event to your own calendar app so you don't forget to rebook.
+      </p>
+      <div class="reminder-buttons">
+        <button type="button" class="btn btn-ghost reminder-btn" data-days="15">Remind me in 15 days</button>
+        <button type="button" class="btn btn-ghost reminder-btn" data-days="20">Remind me in 20 days</button>
+        <button type="button" class="btn btn-ghost reminder-btn" data-days="30">Remind me in 1 month</button>
+      </div>
+      <p id="reminderStatus" class="form-status" role="status" aria-live="polite"></p>
     </div>
 
     <p class="booking-upgrade-note">
       <strong>Note for the site owner:</strong> this form can't book appointments directly
-      into a calendar — it's a plain static site with no backend. For real-time availability
-      and automatic confirmations, connect a free/low-cost scheduling tool like Square
-      Appointments, Setmore, or Calendly and swap this form for their embed or booking link.
+      into a calendar, auto-send emails, or auto-send texts — it's a plain static site with
+      no backend. What it does instead: opens the visitor's own email/messaging app
+      pre-filled (they still tap send), and adds a reminder to their personal calendar
+      rather than pushing a notification from your side. For real automatic notifications
+      to you (instant email + SMS the moment someone books) and real-time availability,
+      you'd need a form backend (like Formspree or EmailJS) and, for texting, a paid SMS
+      API like Twilio — or simplest of all, a scheduling tool like Square Appointments,
+      Setmore, or Calendly that already includes all of this.
     </p>
   </section>
 

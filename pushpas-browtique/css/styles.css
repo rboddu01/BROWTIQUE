@@ -107,6 +107,8 @@ a:focus-visible, button:focus-visible {
 .btn-primary:hover { background: var(--plum); transform: translateY(-1px); }
 .btn-ghost { border-color: var(--plum); color: var(--plum); }
 .btn-ghost:hover { background: var(--plum); color: var(--ivory); }
+.btn-whatsapp { border-color: #25D366; color: #1f7a4d; }
+.btn-whatsapp:hover { background: #25D366; color: #ffffff; }
 
 /* ---------- 4. NAVIGATION ---------- */
 .site-header {
@@ -432,6 +434,9 @@ a:focus-visible, button:focus-visible {
   text-align: left;
 }
 .contact-item h3 { margin-bottom: 0.5rem; font-size: 1.05rem; }
+.contact-quick-links { display: flex; flex-direction: column; gap: 0.4rem; }
+.contact-quick-links a { color: var(--wine); font-weight: 500; font-size: 0.95rem; }
+.contact-quick-links a:hover { text-decoration: underline; }
 
 /* Location */
 .map-embed {
@@ -691,6 +696,14 @@ a:focus-visible, button:focus-visible {
   min-height: 1.2em;
 }
 
+.text-followup {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background: var(--blush);
+  border-radius: var(--radius);
+}
+.text-followup p { margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--plum); font-weight: 600; }
+
 .booking-alt {
   margin-top: 2.5rem;
   padding-top: 2rem;
@@ -699,6 +712,16 @@ a:focus-visible, button:focus-visible {
 .booking-alt h2 { font-size: 1.3rem; margin-bottom: 0.4rem; }
 .booking-alt p { margin-bottom: 1rem; }
 .booking-alt .btn { margin-right: 0.8rem; margin-bottom: 0.8rem; }
+
+.reminder-block {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.reminder-block h2 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.reminder-block > p { margin-bottom: 1rem; }
+.reminder-buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.reminder-btn { font-size: 0.85rem; padding: 0.7rem 1.2rem; }
 
 .booking-upgrade-note {
   margin-top: 2rem;
