@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===== SEO: edit these two lines to match your business ===== -->
+<title>Pushpa's Browtique | Expert Eyebrow Threading in Mesa, AZ</title>
+<meta name="description" content="Pushpa's Browtique (Women's Threading Only) specializes in precision eyebrow threading in Mesa, Arizona. Book your appointment for clean, natural brow shaping in the Cadence at Gateway neighborhood.">
+<!-- ============================================================ -->
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="#home" class="logo">Pushpa's Browtique</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#location">Location</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow-label">Precision Eyebrow Threading &mdash; Women's Threading Only</p>
+      <h1>The art of a<br><em>perfectly shaped</em> brow.</h1>
+      <svg class="thread-line thread-line--hero" viewBox="0 0 400 60" fill="none" aria-hidden="true">
+        <path class="thread-path" d="M10 45 C 100 5, 300 5, 390 45" stroke="#A97C50" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <p class="hero-desc">
+        Pushpa's Browtique is a boutique studio dedicated to one craft, done exceptionally well:
+        threading that's clean, precise, and tailored to your natural brow shape.
+      </p>
+      <div class="hero-actions">
+        <a href="booking.html" class="btn btn-primary">Book an Appointment</a>
+        <a href="#services" class="btn btn-ghost">View Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="section services">
+    <p class="section-eyebrow">Our Craft</p>
+    <h2>Services</h2>
+    <svg class="thread-line" viewBox="0 0 200 30" fill="none" aria-hidden="true">
+      <path class="thread-path" d="M5 22 C 55 4, 145 4, 195 22" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <p class="section-intro">
+      Every service here is eyebrow and facial threading — a precise, thread-based
+      technique with no chemicals or wax. Services are for women only.
+    </p>
+
+    <!-- Shared heart clip-path used by every service card below -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+      <defs>
+        <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+          <path d="M0.5,0.97 C0.08,0.68 -0.08,0.38 0.13,0.16 C0.28,0 0.44,0.04 0.5,0.22 C0.56,0.04 0.72,0 0.87,0.16 C1.08,0.38 0.92,0.68 0.5,0.97 Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div class="services-grid services-grid--hearts">
+      <div class="service-card service-card--featured">
+        <span class="service-tag">Primary</span>
+        <h3>Eyebrow Threading</h3>
+        <p class="service-price">$10</p>
+      </div>
+      <div class="service-card">
+        <h3>Full Face Threading</h3>
+        <p class="service-price">$30</p>
+      </div>
+      <div class="service-card">
+        <h3>Forehead Threading</h3>
+        <p class="service-price">From $6</p>
+      </div>
+      <div class="service-card">
+        <h3>Sides Threading</h3>
+        <p class="service-price">From $6</p>
+      </div>
+      <div class="service-card">
+        <h3>Upper Lip Threading</h3>
+        <p class="service-price">From $6</p>
+      </div>
+      <div class="service-card">
+        <h3>Chin Threading</h3>
+        <p class="service-price">From $6</p>
+      </div>
+    </div>
+    <p class="services-note">Services and pricing sourced from this business's Google Business Profile — all threading services are for women only. Edit directly in <code>index.html</code> as prices change.</p>
+
+    <!-- ---- Business Hours ---- -->
+    <div class="hours-panel">
+      <h3>Business Hours</h3>
+      <p id="openStatus" class="open-status">Checking hours…</p>
+      <div class="hours-strip">
+        <div class="hours-chip" data-weekday="0">
+          <span class="chip-day">Sun</span>
+          <span class="chip-time">9–5</span>
+        </div>
+        <div class="hours-chip" data-weekday="1">
+          <span class="chip-day">Mon</span>
+          <span class="chip-time">9–5</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="2">
+          <span class="chip-day">Tue</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="3">
+          <span class="chip-day">Wed</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="4">
+          <span class="chip-day">Thu</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip" data-weekday="5">
+          <span class="chip-day">Fri</span>
+          <span class="chip-time">9–5</span>
+        </div>
+        <div class="hours-chip" data-weekday="6">
+          <span class="chip-day">Sat</span>
+          <span class="chip-time">9–5</span>
+        </div>
+      </div>
+      <p class="hours-full">Open Sun, Mon, Fri &amp; Sat — 9:00 AM to 5:00 PM &middot; Closed Tue–Thu</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="section about about--no-image">
+    <div class="about-content">
+      <p class="section-eyebrow">About Us</p>
+      <h2>Meet Pushpa</h2>
+      <svg class="thread-line" viewBox="0 0 160 24" fill="none" aria-hidden="true">
+        <path class="thread-path" d="M4 18 C 44 3, 116 3, 156 18" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p>
+        With a strong foundation in eyebrow threading learned in India, Pushpa brings years
+        of hands-on experience and a deep appreciation for the art of eyebrow shaping to
+        every appointment. Her training and experience in India helped her develop a careful
+        eye for symmetry, facial features, and personalized brow design.
+      </p>
+      <p>
+        For the past two years, Pushpa has proudly served clients in Mesa, Arizona, from her
+        home-based studio. What began as a passion for eyebrow threading has grown into a
+        dedicated business built around precision, personal attention, and client satisfaction.
+      </p>
+      <p>
+        Pushpa is genuinely passionate about her work and takes great pride in helping each
+        client achieve brows that complement their natural features. She approaches every
+        appointment with patience and care, taking the time to understand each client's
+        preferences and create a shape that feels uniquely suited to them.
+      </p>
+      <p>
+        At Pushpa's Browtique, we believe eyebrow threading is both an art and a personalized
+        experience. Our focus is on precision, cleanliness, comfort, and attention to detail.
+        We strive to provide a welcoming and relaxing environment where every client feels
+        heard, respected, and confident when they leave.
+      </p>
+      <p>
+        For Pushpa, every client is more than just an appointment—it is an opportunity to
+        share her passion for threading and help someone feel their best.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= REVIEWS ================= -->
+  <section id="reviews" class="section reviews">
+    <p class="section-eyebrow">Client Love</p>
+    <h2>Customer Reviews</h2>
+    <svg class="thread-line" viewBox="0 0 200 30" fill="none" aria-hidden="true">
+      <path class="thread-path" d="M5 22 C 55 4, 145 4, 195 22" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <p class="placeholder-callout">
+      These are real excerpts from this business's Google Maps listing (reviewer
+      names weren't available from the source, so they're shown without names).
+    </p>
+
+    <div class="reviews-grid">
+      <article class="review-card">
+        <div class="review-stars" aria-label="Reviewed on Google">★★★★★</div>
+        <p>"My eyebrow threading was done perfectly."</p>
+        <p class="review-author">— Google Reviews (name not available)</p>
+      </article>
+      <article class="review-card">
+        <div class="review-stars" aria-label="Reviewed on Google">★★★★★</div>
+        <p>A customer wrote that Pushpa's threading was precise and gentle, and left their brows looking amazing.</p>
+        <p class="review-author">— Google Reviews (name not available)</p>
+      </article>
+      <article class="review-card">
+        <div class="review-stars" aria-label="Reviewed on Google">★★★★★</div>
+        <p>"Pushpa was so kind and did an amazing job on my brows!"</p>
+        <p class="review-author">— Google Reviews (name not available)</p>
+      </article>
+    </div>
+    <a href="reviews.html" class="google-reviews-link">See all reviews →</a>
+  </section>
+
+  <!-- ================= BOOK CTA ================= -->
+  <section id="book" class="section book-cta">
+    <h2>Ready to book your appointment?</h2>
+    <p>Reach out online, by phone, text, or WhatsApp — whichever's easiest for you.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="booking.html" class="btn btn-primary">Book Online</a>
+      <a href="tel:+19166738741" class="btn btn-ghost" style="border-color: var(--ivory); color: var(--ivory);">Call +1-916-673-8741</a>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="section contact">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2>Contact</h2>
+    <svg class="thread-line" viewBox="0 0 200 30" fill="none" aria-hidden="true">
+      <path class="thread-path" d="M5 22 C 55 4, 145 4, 195 22" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <h3>Phone</h3>
+        <p>+1-916-673-8741</p>
+      </div>
+      <div class="contact-item">
+        <h3>Text or WhatsApp</h3>
+        <div class="contact-quick-links">
+          <a href="sms:+19166738741">Text Us</a>
+          <a href="https://wa.me/19166738741" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <h3>Address</h3>
+        <p>9905 E Tillman Ave<br>Mesa, AZ 85212 (Cadence at Gateway)</p>
+      </div>
+      <div class="contact-item">
+        <h3>Hours</h3>
+        <p>
+          Sun, Mon, Fri, Sat: 9:00 AM–5:00 PM<br>
+          Tue, Wed, Thu: Closed
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section id="location" class="section location">
+    <p class="section-eyebrow">Find Us</p>
+    <h2>Location</h2>
+    <svg class="thread-line" viewBox="0 0 200 30" fill="none" aria-hidden="true">
+      <path class="thread-path" d="M5 22 C 55 4, 145 4, 195 22" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <div class="map-embed">
+      <iframe
+        title="Pushpa's Browtique location on Google Maps"
+        src="https://www.google.com/maps?q=Pushpa's+Browtique,9905+E+Tillman+Ave,Mesa,AZ+85212&z=16&output=embed"
+        width="100%" height="360" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p class="map-address">9905 E Tillman Ave, Mesa, AZ 85212 &middot; Cadence at Gateway neighborhood</p>
+
+    <div class="location-widgets">
+      <div class="widget-card" id="weatherWidget">
+        <p class="widget-label">Weather at the studio</p>
+        <p id="weatherReading" class="widget-reading">Loading current weather…</p>
+      </div>
+      <div class="widget-card widget-card--directions">
+        <p class="widget-label">Coming from somewhere?</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=9905+E+Tillman+Ave,+Mesa,+AZ+85212" target="_blank" rel="noopener" class="btn btn-primary widget-btn">Get live driving directions</a>
+        <p class="widget-hint">Opens Google Maps with turn-by-turn directions and current drive time from your location.</p>
+      </div>
+    </div>
+
+    <a href="https://maps.app.goo.gl/wtuTQ6qUaW8a1vty9" target="_blank" rel="noopener" class="google-reviews-link">View on Google Maps &amp; leave a review</a>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Pushpa's Browtique. All rights reserved.</p>
+  <p class="footer-note">9905 E Tillman Ave, Mesa, AZ 85212 &middot; Women's Threading Only</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

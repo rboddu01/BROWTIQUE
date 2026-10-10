@@ -3,193 +3,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Book an Appointment | Pushpa's Browtique</title>
 <meta name="description" content="Request an eyebrow threading appointment at Pushpa's Browtique in Mesa, AZ.">
-
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
 
-<!-- ================= NAVIGATION ================= -->
+<style>
+:root{
+  --brown:#6f4e37;--tan:#a97c50;--cream:#fbf7f1;--ink:#2d2723;
+  --muted:#756b64;--border:#dfd2c5;--white:#fff;--success:#386641;--danger:#9b2c2c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Work Sans",sans-serif;line-height:1.6}
+.site-header{background:rgba(251,247,241,.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.nav-wrap{max-width:1100px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Fraunces,serif;font-size:1.45rem;color:var(--brown);text-decoration:none}
+.primary-nav{display:flex;align-items:center;gap:20px}
+.primary-nav a{color:var(--ink);text-decoration:none;font-size:.92rem}
+.nav-cta,.btn-primary{background:var(--brown)!important;color:white!important;padding:11px 18px;border-radius:999px}
+main{max-width:900px;margin:auto}
+.page-banner{text-align:center;padding:70px 24px 35px}
+.section-eyebrow{color:var(--tan);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:600}
+h1,h2{font-family:Fraunces,serif;font-weight:600}
+h1{font-size:clamp(2.3rem,6vw,4rem);margin:8px 0}
+.section-intro{max-width:700px;margin:20px auto;color:var(--muted)}
+.section{padding:20px 24px 60px}
+.booking-form,.booking-alt,.reminder-block,.confirmation{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:22px;box-shadow:0 8px 30px rgba(80,55,35,.06)}
+.form-row{margin-bottom:22px}
+.form-row--split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label,.form-group-label{display:block;font-weight:600;margin-bottom:8px}
+input,select,textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:13px 14px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(169,124,80,.25);border-color:var(--tan)}
+.checkbox-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checkbox-item{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:10px;font-weight:400;cursor:pointer}
+.checkbox-item input{width:auto;margin-top:5px}
+.field-hint{font-size:.82rem;color:var(--muted);font-weight:400}
+.summary{background:#faf6f0;border-radius:12px;padding:16px;margin:20px 0}
+.summary-row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--border);padding:7px 0}
+.summary-row:last-child{border:0}
+.total{font-weight:700;font-size:1.1rem}
+.btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font:inherit;padding:12px 18px;border-radius:999px;margin:4px}
+.btn-ghost{border:1px solid var(--brown);color:var(--brown);background:white}
+.btn-danger{border:1px solid var(--danger);color:var(--danger);background:white}
+.form-submit{width:100%;font-size:1rem}
+.form-status{margin-top:15px;font-weight:600}
+.success{color:var(--success)}
+.error{color:var(--danger)}
+.disclaimer,.booking-upgrade-note{font-size:.82rem;color:var(--muted)}
+.confirmation{display:none;text-align:center}
+.booking-ref{font-family:monospace;font-size:1.25rem;background:#f6efe7;display:inline-block;padding:8px 14px;border-radius:8px}
+.booking-card{text-align:left;background:#faf6f0;padding:18px;border-radius:12px;margin:20px 0}
+.site-footer{text-align:center;border-top:1px solid var(--border);padding:30px 20px;color:var(--muted);font-size:.85rem}
+@media(max-width:700px){
+ .primary-nav{display:none}
+ .form-row--split,.checkbox-group{grid-template-columns:1fr}
+ .page-banner{padding-top:45px}
+ .booking-form,.booking-alt,.reminder-block,.confirmation{padding:20px}
+}
+</style>
+</head>
+
+<body>
 <header class="site-header">
   <div class="nav-wrap">
     <a href="index.html#home" class="logo">Pushpa's Browtique</a>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="primary-nav" id="primaryNav">
+    <nav class="primary-nav" aria-label="Primary navigation">
       <a href="index.html#home">Home</a>
       <a href="index.html#services">Services</a>
       <a href="index.html#about">About</a>
       <a href="reviews.html">Reviews</a>
       <a href="index.html#contact">Contact</a>
       <a href="index.html#location">Location</a>
-      <a href="booking.html" class="nav-cta" aria-current="page">Book Now</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
     </nav>
   </div>
 </header>
 
 <main>
+<section class="page-banner">
+  <p class="section-eyebrow">Request an Appointment</p>
+  <h1>Book Your Visit</h1>
+  <p class="section-intro">
+    Choose your services, date and preferred time. Your request will be saved in this
+    browser and prepared as a complete booking message for the studio.
+  </p>
+</section>
 
-  <!-- ================= PAGE HEADER ================= -->
-  <section class="page-banner">
-    <p class="section-eyebrow">Request an Appointment</p>
-    <h1>Book Your Visit</h1>
-    <svg class="thread-line" viewBox="0 0 200 30" fill="none" aria-hidden="true">
-      <path class="thread-path in-view" d="M5 22 C 55 4, 145 4, 195 22" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <p class="section-intro">
-      Fill out the form below and it will open your email app with your request ready to
-      send to the studio, plus an option to text the studio too. This site doesn't have
-      live online booking yet — see the note at the bottom of the page for what that
-      would take.
-    </p>
-  </section>
+<section class="section">
+<form id="bookingForm" class="booking-form" novalidate>
 
-  <!-- ================= BOOKING FORM ================= -->
-  <section class="section booking-section">
-    <form id="bookingForm" class="booking-form" novalidate>
+  <div class="form-row">
+    <label for="fullName">Full Name *</label>
+    <input type="text" id="fullName" autocomplete="name" required>
+  </div>
 
-      <div class="form-row">
-        <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
-        <input type="text" id="fullName" name="fullName" autocomplete="name" required>
-      </div>
-
-      <div class="form-row form-row--split">
-        <div>
-          <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel" required>
-        </div>
-        <div>
-          <label for="email">Email Address <span aria-hidden="true">*</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <p id="serviceGroupLabel" class="form-group-label">Service <span class="field-hint">(select all that apply)</span></p>
-        <div class="checkbox-group" role="group" aria-labelledby="serviceGroupLabel">
-          <label class="checkbox-item">
-            <input type="checkbox" name="service" value="Eyebrow Threading ($10)">
-            <span>Eyebrow Threading — $10</span>
-          </label>
-          <label class="checkbox-item">
-            <input type="checkbox" name="service" value="Full Face Threading ($30)">
-            <span>Full Face Threading — $30</span>
-          </label>
-          <label class="checkbox-item">
-            <input type="checkbox" name="service" value="Forehead Threading (from $6)">
-            <span>Forehead Threading — from $6</span>
-          </label>
-          <label class="checkbox-item">
-            <input type="checkbox" name="service" value="Sides Threading (from $6)">
-            <span>Sides Threading — from $6</span>
-          </label>
-          <label class="checkbox-item">
-            <input type="checkbox" name="service" value="Upper Lip Threading (from $6)">
-            <span>Upper Lip Threading — from $6</span>
-          </label>
-          <label class="checkbox-item">
-            <input type="checkbox" name="service" value="Chin Threading (from $6)">
-            <span>Chin Threading — from $6</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="form-row form-row--split">
-        <div>
-          <label for="date">Preferred Date <span aria-hidden="true">*</span></label>
-          <input type="date" id="date" name="date" required>
-        </div>
-        <div>
-          <label for="time">Time</label>
-          <select id="time" name="time">
-            <option value="9:00 AM">9:00 AM</option>
-            <option value="10:00 AM">10:00 AM</option>
-            <option value="11:00 AM">11:00 AM</option>
-            <option value="12:00 PM">12:00 PM</option>
-            <option value="1:00 PM">1:00 PM</option>
-            <option value="2:00 PM">2:00 PM</option>
-            <option value="3:00 PM">3:00 PM</option>
-            <option value="4:00 PM">4:00 PM</option>
-          </select>
-          <p class="field-hint">Open Sun, Mon, Fri &amp; Sat, 9:00 AM–5:00 PM. Closed Tue–Thu.</p>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <label for="notes">Notes (optional)</label>
-        <textarea id="notes" name="notes" rows="4" placeholder="Anything the studio should know before your visit"></textarea>
-      </div>
-
-      <p class="form-disclaimer">
-        Submitting opens your email app with a message pre-filled and addressed to
-        the studio (<strong>rboddu02@gmail.com</strong>). Since this is a static site with
-        no backend, it can't send the email or text automatically on its own — your email
-        and/or messaging app has to actually hit send.
-      </p>
-
-      <button type="submit" class="btn btn-primary form-submit">Request Appointment</button>
-
-      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-
-      <div id="textFollowup" class="text-followup" hidden>
-        <p>Want to also notify the studio by text?</p>
-        <a id="textLink" href="#" class="btn btn-ghost">Open Text Message</a>
-      </div>
-    </form>
-
-    <div class="booking-alt">
-      <h2>Prefer to book another way?</h2>
-      <p>You can also reach the studio directly:</p>
-      <a href="tel:+19166738741" class="btn btn-ghost">Call +1-916-673-8741</a>
-      <a href="sms:+19166738741" class="btn btn-ghost">Text Us</a>
-      <a href="https://wa.me/19166738741" target="_blank" rel="noopener" class="btn btn-ghost btn-whatsapp">WhatsApp Us</a>
-      <a href="https://maps.app.goo.gl/wtuTQ6qUaW8a1vty9" target="_blank" rel="noopener" class="btn btn-ghost">Message via Google Maps</a>
+  <div class="form-row form-row--split">
+    <div>
+      <label for="phone">Phone Number *</label>
+      <input type="tel" id="phone" autocomplete="tel" required placeholder="(555) 555-5555">
     </div>
-
-    <div class="reminder-block">
-      <h2>Set a reminder for your next visit</h2>
-      <p>
-        Pick your appointment date above first, then choose when you'd like a reminder —
-        it'll add an event to your own calendar app so you don't forget to rebook.
-      </p>
-      <div class="reminder-buttons">
-        <button type="button" class="btn btn-ghost reminder-btn" data-days="15">Remind me in 15 days</button>
-        <button type="button" class="btn btn-ghost reminder-btn" data-days="20">Remind me in 20 days</button>
-        <button type="button" class="btn btn-ghost reminder-btn" data-days="30">Remind me in 1 month</button>
-      </div>
-      <p id="reminderStatus" class="form-status" role="status" aria-live="polite"></p>
+    <div>
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" autocomplete="email" required placeholder="you@example.com">
     </div>
+  </div>
 
-    <p class="booking-upgrade-note">
-      <strong>Note for the site owner:</strong> this form can't book appointments directly
-      into a calendar, auto-send emails, or auto-send texts — it's a plain static site with
-      no backend. What it does instead: opens the visitor's own email/messaging app
-      pre-filled (they still tap send), and adds a reminder to their personal calendar
-      rather than pushing a notification from your side. For real automatic notifications
-      to you (instant email + SMS the moment someone books) and real-time availability,
-      you'd need a form backend (like Formspree or EmailJS) and, for texting, a paid SMS
-      API like Twilio — or simplest of all, a scheduling tool like Square Appointments,
-      Setmore, or Calendly that already includes all of this.
-    </p>
-  </section>
+  <div class="form-row">
+    <p class="form-group-label">Services *</p>
+    <div class="checkbox-group">
+      <label class="checkbox-item"><input type="checkbox" name="service" value="Eyebrow Threading" data-price="10"><span>Eyebrow Threading — $10</span></label>
+      <label class="checkbox-item"><input type="checkbox" name="service" value="Full Face Threading" data-price="30"><span>Full Face Threading — $30</span></label>
+      <label class="checkbox-item"><input type="checkbox" name="service" value="Forehead Threading" data-price="6"><span>Forehead Threading — from $6</span></label>
+      <label class="checkbox-item"><input type="checkbox" name="service" value="Sides Threading" data-price="6"><span>Sides Threading — from $6</span></label>
+      <label class="checkbox-item"><input type="checkbox" name="service" value="Upper Lip Threading" data-price="6"><span>Upper Lip Threading — from $6</span></label>
+      <label class="checkbox-item"><input type="checkbox" name="service" value="Chin Threading" data-price="6"><span>Chin Threading — from $6</span></label>
+    </div>
+  </div>
 
+  <div class="form-row form-row--split">
+    <div>
+      <label for="date">Preferred Date *</label>
+      <input type="date" id="date" required>
+    </div>
+    <div>
+      <label for="time">Preferred Time *</label>
+      <select id="time" required></select>
+      <p class="field-hint">Open Sun, Mon, Fri & Sat, 9:00 AM–5:00 PM. Closed Tue–Thu.</p>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <label for="notes">Notes (optional)</label>
+    <textarea id="notes" rows="4" maxlength="500" placeholder="Anything the studio should know before your visit"></textarea>
+  </div>
+
+  <div class="summary">
+    <strong>Appointment Summary</strong>
+    <div id="summaryContent" style="margin-top:8px;color:#756b64">Select a service, date and time.</div>
+  </div>
+
+  <p class="disclaimer">
+    Demo/test mode: booking information is stored in this browser using localStorage.
+    Email, SMS and WhatsApp buttons prepare the booking message for you; they do not
+    silently send messages without your action.
+  </p>
+
+  <button type="submit" class="btn btn-primary form-submit">Request Appointment</button>
+  <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<div id="confirmation" class="confirmation">
+  <p class="section-eyebrow">Request Received</p>
+  <h2>Thank You, <span id="confirmName"></span>!</h2>
+  <p>Your appointment request has been saved successfully.</p>
+
+  <p>Booking Reference</p>
+  <div id="confirmRef" class="booking-ref"></div>
+
+  <div id="confirmDetails" class="booking-card"></div>
+
+  <p><strong>Status: Pending Confirmation</strong></p>
+  <p class="field-hint">The studio must confirm the appointment before it is considered confirmed.</p>
+
+  <div>
+    <a id="emailLink" class="btn btn-primary" href="#">Email Studio</a>
+    <a id="smsLink" class="btn btn-ghost" href="#">Text Studio</a>
+    <a id="waLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="calendarLink" class="btn btn-ghost" href="#">Add to Calendar</a>
+  </div>
+
+  <button id="newBooking" class="btn btn-danger" type="button">Create Another Booking</button>
+</div>
+
+<div class="booking-alt">
+  <h2>Prefer to contact the studio directly?</h2>
+  <a href="tel:+19166738741" class="btn btn-ghost">Call +1-916-673-8741</a>
+  <a href="sms:+19166738741" class="btn btn-ghost">Text Us</a>
+  <a href="https://wa.me/19166738741" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp Us</a>
+  <a href="https://maps.app.goo.gl/wtuTQ6qUaW8a1vty9" target="_blank" rel="noopener" class="btn btn-ghost">Google Maps</a>
+</div>
+
+<div class="reminder-block">
+  <h2>Saved Test Bookings</h2>
+  <p class="field-hint">This is useful while testing the replacement page. Saved records exist only in this browser.</p>
+  <div id="savedBookings"></div>
+  <button id="clearBookings" type="button" class="btn btn-danger">Clear Test Bookings</button>
+</div>
+
+<p class="booking-upgrade-note">
+  <strong>Production note:</strong> This replacement file is intentionally testable as a standalone
+  static page. For real business-wide storage, customer history, availability shared across devices,
+  automatic email/SMS notifications and an admin dashboard, connect this same form to a backend/database.
+</p>
+</section>
 </main>
 
-<!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <p>&copy; <span id="year"></span> Pushpa's Browtique. All rights reserved.</p>
-  <p class="footer-note">9905 E Tillman Ave, Mesa, AZ 85212 &middot; Women's Threading Only</p>
+  <p>9905 E Tillman Ave, Mesa, AZ 85212 · Women's Threading Only</p>
 </footer>
 
-<script src="js/script.js"></script>
+<script>
+const CONFIG = {
+  businessName: "Pushpa's Browtique",
+  businessEmail: "rboddu02@gmail.com",
+  businessPhone: "+19166738741",
+  address: "9905 E Tillman Ave, Mesa, AZ 85212",
+  timezone: "America/Phoenix",
+  openDays: [0,1,5,6], // Sun, Mon, Fri, Sat
+  openHour: 9,
+  closeHour: 17,
+  intervalMinutes: 30,
+  storageKey: "pushpas_browtique_bookings_v1"
+};
+
+const form = document.getElementById("bookingForm");
+const confirmation = document.getElementById("confirmation");
+const dateInput = document.getElementById("date");
+const timeSelect = document.getElementById("time");
+const statusEl = document.getElementById("formStatus");
+const summaryContent = document.getElementById("summaryContent");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function localDateString(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+const today = new Date();
+dateInput.min = localDateString(today);
+
+function getBookings() {
+  try { return JSON.parse(localStorage.getItem(CONFIG.storageKey) || "[]"); }
+  catch { return []; }
+}
+
+function saveBookings(bookings) {
+  localStorage.setItem(CONFIG.storageKey, JSON.stringify(bookings));
+}
+
+function generateBookingId() {
+  const prefix = "PB-" + localDateString().replaceAll("-","");
+  const count = getBookings().filter(b => b.id.startsWith(prefix)).length + 1;
+  return `${prefix}-${String(count).padStart(3,"0")}`;
+}
+
+function getServices() {
+  return [...document.querySelectorAll('input[name="service"]:checked')].map(el => ({
+    name: el.value,
+    price: Number(el.dataset.price)
+  }));
+}
+
+function populateTimes() {
+  timeSelect.innerHTML = "";
+  const date = dateInput.value;
+  if (!date) {
+    timeSelect.innerHTML = '<option value="">Select a date first</option>';
+    return;
+  }
+
+  const day = new Date(date + "T12:00:00").getDay();
+  if (!CONFIG.openDays.includes(day)) {
+    timeSelect.innerHTML = '<option value="">Studio closed on this day</option>';
+    return;
+  }
+
+  const bookings = getBookings().filter(b => b.date === date && b.status !== "Cancelled");
+  const bookedTimes = new Set(bookings.map(b => b.time));
+
+  for (let mins = CONFIG.openHour*60; mins < CONFIG.closeHour*60; mins += CONFIG.intervalMinutes) {
+    const h24 = Math.floor(mins/60), min = mins%60;
+    const suffix = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 || 12;
+    const label = `${h12}:${String(min).padStart(2,"0")} ${suffix}`;
+    const option = document.createElement("option");
+    option.value = label;
+    option.textContent = bookedTimes.has(label) ? `${label} — Unavailable` : label;
+    option.disabled = bookedTimes.has(label);
+    timeSelect.appendChild(option);
+  }
+  updateSummary();
+}
+
+function formatDate(date) {
+  return new Date(date + "T12:00:00").toLocaleDateString("en-US", {
+    weekday:"long", month:"long", day:"numeric", year:"numeric"
+  });
+}
+
+function updateSummary() {
+  const services = getServices();
+  if (!services.length) {
+    summaryContent.textContent = "Select at least one service.";
+    return;
+  }
+  const total = services.reduce((sum,s) => sum+s.price,0);
+  summaryContent.innerHTML = `
+    <div class="summary-row"><span>Services</span><strong>${services.map(s=>s.name).join(", ")}</strong></div>
+    <div class="summary-row"><span>Date</span><strong>${dateInput.value ? formatDate(dateInput.value) : "—"}</strong></div>
+    <div class="summary-row"><span>Time</span><strong>${timeSelect.value || "—"}</strong></div>
+    <div class="summary-row total"><span>Estimated Total</span><strong>$${total.toFixed(2)}</strong></div>
+  `;
+}
+
+function bookingMessage(b) {
+  return `PUSHPA'S BROWTIQUE
+NEW APPOINTMENT REQUEST
+
+Booking ID: ${b.id}
+Customer: ${b.fullName}
+Phone: ${b.phone}
+Email: ${b.email}
+Appointment Date: ${formatDate(b.date)}
+Appointment Time: ${b.time}
+Service(s): ${b.services.map(s=>s.name).join(", ")}
+Estimated Total: $${b.total.toFixed(2)}
+Notes: ${b.notes || "None"}
+Booking Status: ${b.status}
+Submitted: ${b.createdAt}
+
+Address: ${CONFIG.address}`;
+}
+
+function createCalendarData(b) {
+  const start = new Date(`${b.date}T${to24Hour(b.time)}:00`);
+  const end = new Date(start.getTime() + 30*60000);
+  const pad = n => String(n).padStart(2,"0");
+  const fmt = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  return `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pushpa's Browtique//Appointment//EN
+BEGIN:VEVENT
+UID:${b.id}@pushpasbrowtique
+DTSTAMP:${fmt(new Date())}
+DTSTART:${fmt(start)}
+DTEND:${fmt(end)}
+SUMMARY:Pushpa's Browtique Appointment - ${b.services.map(s=>s.name).join(", ")}
+LOCATION:${CONFIG.address}
+DESCRIPTION:Booking ${b.id}\\nCustomer: ${b.fullName}\\nPhone: ${b.phone}\\nStatus: ${b.status}
+END:VEVENT
+END:VCALENDAR`;
+}
+
+function to24Hour(label) {
+  const [time, period] = label.split(" ");
+  let [h,m] = time.split(":").map(Number);
+  if (period === "PM" && h !== 12) h += 12;
+  if (period === "AM" && h === 12) h = 0;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+}
+
+function showConfirmation(b) {
+  form.style.display = "none";
+  confirmation.style.display = "block";
+  document.getElementById("confirmName").textContent = b.fullName;
+  document.getElementById("confirmRef").textContent = b.id;
+  document.getElementById("confirmDetails").innerHTML = `
+    <div class="summary-row"><span>Date</span><strong>${formatDate(b.date)}</strong></div>
+    <div class="summary-row"><span>Time</span><strong>${b.time}</strong></div>
+    <div class="summary-row"><span>Services</span><strong>${b.services.map(s=>s.name).join(", ")}</strong></div>
+    <div class="summary-row total"><span>Estimated Total</span><strong>$${b.total.toFixed(2)}</strong></div>
+  `;
+
+  const body = encodeURIComponent(bookingMessage(b));
+  document.getElementById("emailLink").href =
+    `mailto:${CONFIG.businessEmail}?subject=${encodeURIComponent("New Appointment Request — " + b.fullName + " — " + b.date)}&body=${body}`;
+  document.getElementById("smsLink").href =
+    `sms:${CONFIG.businessPhone}?body=${encodeURIComponent("Hi Pushpa's Browtique, I submitted an appointment request.\\n\\n" + bookingMessage(b))}`;
+  document.getElementById("waLink").href =
+    `https://wa.me/${CONFIG.businessPhone.replace(/\D/g,"")}?text=${body}`;
+
+  const blob = new Blob([createCalendarData(b)], {type:"text/calendar"});
+  document.getElementById("calendarLink").href = URL.createObjectURL(blob);
+  document.getElementById("calendarLink").download = `${b.id}.ics`;
+
+  renderSavedBookings();
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  statusEl.className = "form-status";
+  statusEl.textContent = "";
+
+  const fullName = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const date = dateInput.value;
+  const time = timeSelect.value;
+  const notes = document.getElementById("notes").value.trim();
+  const services = getServices();
+
+  if (!fullName || !phone || !email || !date || !time || !services.length) {
+    statusEl.className = "form-status error";
+    statusEl.textContent = "Please complete all required fields and select at least one service.";
+    return;
+  }
+
+  const selectedDate = new Date(date + "T12:00:00");
+  if (selectedDate < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+    statusEl.className = "form-status error";
+    statusEl.textContent = "Please choose a future date.";
+    return;
+  }
+
+  if (!CONFIG.openDays.includes(selectedDate.getDay())) {
+    statusEl.className = "form-status error";
+    statusEl.textContent = "The studio is closed on that day. Please choose Sunday, Monday, Friday or Saturday.";
+    return;
+  }
+
+  const bookings = getBookings();
+  const duplicate = bookings.find(b =>
+    b.date === date && b.time === time && b.status !== "Cancelled"
+  );
+
+  if (duplicate) {
+    statusEl.className = "form-status error";
+    statusEl.textContent = "That time is already booked. Please choose another time.";
+    populateTimes();
+    return;
+  }
+
+  const customerExisting = bookings.find(b =>
+    b.email.toLowerCase() === email.toLowerCase() || b.phone.replace(/\D/g,"") === phone.replace(/\D/g,"")
+  );
+
+  const customerId = customerExisting ? customerExisting.customerId :
+    "CUS-" + crypto.randomUUID().slice(0,8).toUpperCase();
+
+  const booking = {
+    id: generateBookingId(),
+    customerId,
+    fullName,
+    phone,
+    email,
+    services,
+    total: services.reduce((sum,s)=>sum+s.price,0),
+    date,
+    time,
+    notes,
+    status:"Pending",
+    createdAt:new Date().toLocaleString("en-US"),
+    source:"Website Booking"
+  };
+
+  bookings.push(booking);
+  saveBookings(bookings);
+  showConfirmation(booking);
+});
+
+dateInput.addEventListener("change", populateTimes);
+document.querySelectorAll('input[name="service"]').forEach(el => el.addEventListener("change", updateSummary));
+
+document.getElementById("newBooking").addEventListener("click", () => {
+  confirmation.style.display = "none";
+  form.style.display = "block";
+  form.reset();
+  dateInput.min = localDateString();
+  populateTimes();
+  updateSummary();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+function renderSavedBookings() {
+  const container = document.getElementById("savedBookings");
+  const bookings = getBookings();
+  if (!bookings.length) {
+    container.innerHTML = '<p class="field-hint">No test bookings saved yet.</p>';
+    return;
+  }
+  container.innerHTML = bookings.slice().reverse().map(b => `
+    <div class="booking-card">
+      <strong>${b.id}</strong><br>
+      ${b.fullName} · ${b.phone}<br>
+      ${formatDate(b.date)} · ${b.time}<br>
+      ${b.services.map(s=>s.name).join(", ")} · $${b.total.toFixed(2)}<br>
+      <span class="field-hint">Status: ${b.status}</span>
+    </div>
+  `).join("");
+}
+
+document.getElementById("clearBookings").addEventListener("click", () => {
+  if (confirm("Clear all test bookings saved in this browser?")) {
+    localStorage.removeItem(CONFIG.storageKey);
+    renderSavedBookings();
+    populateTimes();
+  }
+});
+
+populateTimes();
+renderSavedBookings();
+</script>
 </body>
 </html>
