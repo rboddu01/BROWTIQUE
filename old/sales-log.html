@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Record a Sale | Pushpa's Browtique</title>
+<!-- Owner-only page: not in the menu, hidden from search engines. Sales need your PIN. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+.sale-main{max-width:720px;margin:auto}
+.sale-main .section{text-align:left}
+.sale-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:28px;margin-bottom:22px;}
+.sale-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem}
+.sale-grid .full{grid-column:1/-1}
+.sale-field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.sale-field label{font-weight:600;font-size:.92rem;color:var(--plum)}
+.sale-field input,.sale-field select,.sale-field textarea{font:inherit;font-size:16px;padding:.7rem .8rem;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text);min-height:52px}
+.sale-field input:focus,.sale-field select:focus,.sale-field textarea:focus{outline:2px solid var(--wine);outline-offset:1px}
+.sale-total{display:flex;justify-content:space-between;align-items:baseline;background:var(--blush);border-radius:12px;padding:14px 16px;margin:.4rem 0 1.2rem}
+.sale-total strong{font-size:1.5rem;color:var(--wine)}
+.remember{display:flex;gap:.5rem;align-items:center;font-size:.9rem;margin:-.4rem 0 1rem}
+.sale-main .btn{width:100%;font-family:inherit;font-size:1rem;cursor:pointer}
+.sale-status{margin-top:1rem;font-weight:600;min-height:1.4em}
+.sale-status.ok{color:#2A6B3E}.sale-status.err{color:var(--wine)}
+.recent{list-style:none;display:grid;gap:.5rem}
+.recent li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .8rem;background:var(--cream-alt);border-radius:10px;font-size:.92rem}
+.not-connected{background:#FFF4D6;border:1px solid #E8D3A0;border-radius:12px;padding:14px 16px;margin-bottom:1.2rem}
+@media (max-width:600px){.sale-grid{grid-template-columns:1fr}.sale-card{padding:20px}}
+</style>
+</head>
+<body data-page="sales">
+
+<!-- Menu: comes from js/layout.js -->
+<div id="site-header"></div>
+
+<main class="sale-main">
+<section class="section">
+  <p class="section-eyebrow">Owner only</p>
+  <h1>Record a Sale</h1>
+  <p class="section-intro" style="margin-left:0;margin-bottom:2rem">Each sale is added as a new row in the <strong>Sales</strong> tab of your Google Sheet.</p>
+
+  <div class="not-connected" id="notConnected" hidden>
+    <strong>Not connected yet.</strong> Paste your Google Sheet web address into
+    <code>js/layout.js</code> (see <code>google-sheet-database/SETUP-DATABASE.md</code>), then reload this page.
+  </div>
+
+  <form class="sale-card" id="saleForm" novalidate>
+    <div class="sale-grid">
+      <div class="sale-field">
+        <label for="saleDate">Sale date *</label>
+        <input type="date" id="saleDate" required>
+      </div>
+      <div class="sale-field">
+        <label for="productType">Product *</label>
+        <select id="productType" required>
+          <option>Women's Handbag</option>
+          <option>Wallet</option>
+          <option>Passport Holder</option>
+          <option>Card Holder</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="sale-field full">
+        <label for="itemDetails">Item details</label>
+        <input type="text" id="itemDetails" maxlength="200" placeholder="e.g. Black leather tote, medium">
+      </div>
+      <div class="sale-field">
+        <label for="qty">Quantity *</label>
+        <input type="number" id="qty" min="1" step="1" value="1" inputmode="numeric" required>
+      </div>
+      <div class="sale-field">
+        <label for="unitPrice">Price each ($) *</label>
+        <input type="number" id="unitPrice" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+      </div>
+      <div class="sale-field">
+        <label for="customerName">Customer name</label>
+        <input type="text" id="customerName" maxlength="80" autocomplete="off">
+      </div>
+      <div class="sale-field">
+        <label for="custPhone">Customer phone</label>
+        <input type="tel" id="custPhone" maxlength="30" autocomplete="off">
+      </div>
+      <div class="sale-field">
+        <label for="paymentMethod">Paid by *</label>
+        <select id="paymentMethod" required>
+          <option>Card (Tap to Pay)</option>
+          <option>Chase Payment Link</option>
+          <option>Zelle</option>
+          <option>Cash</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="sale-field">
+        <label for="reference">Chase ref / notes</label>
+        <input type="text" id="reference" maxlength="200" placeholder="Optional">
+      </div>
+    </div>
+
+    <div class="sale-total"><span>Sale total</span><strong id="saleTotal">$0.00</strong></div>
+
+    <div class="sale-field">
+      <label for="pin">Your sales PIN *</label>
+      <input type="password" id="pin" inputmode="numeric" autocomplete="off" required>
+    </div>
+    <label class="remember"><input type="checkbox" id="rememberPin"> Remember PIN on this device</label>
+
+    <button type="submit" class="btn btn-primary" id="saveBtn">Save Sale</button>
+    <p class="sale-status" id="saleStatus" role="status"></p>
+  </form>
+
+  <div class="sale-card" id="recentCard" hidden>
+    <h2 style="font-size:1.25rem;margin-bottom:.8rem">Saved just now</h2>
+    <ul class="recent" id="recentList"></ul>
+  </div>
+</section>
+</main>
+
+<!-- Footer: comes from js/layout.js -->
+<div id="site-footer"></div>
+
+<script src="js/layout.js"></script>
+<script src="js/script.js"></script>
+<script>
+{
+  const SHEET_URL = (window.SITE_CONFIG && window.SITE_CONFIG.sheetUrl || "").trim();
+  const PIN_KEY = "pb_sales_pin";
+  const $ = id => document.getElementById(id);
+  const form = $("saleForm"), statusEl = $("saleStatus"), btn = $("saveBtn");
+
+  const today = () => {
+    const d = new Date(), p = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  };
+  $("saleDate").value = today();
+  if (!SHEET_URL) { $("notConnected").hidden = false; }
+
+  try {
+    const saved = localStorage.getItem(PIN_KEY);
+    if (saved) { $("pin").value = saved; $("rememberPin").checked = true; }
+  } catch (e) {}
+
+  const money = n => "$" + (Math.round(n * 100) / 100).toFixed(2);
+  const updateTotal = () => {
+    const t = (Number($("qty").value) || 0) * (Number($("unitPrice").value) || 0);
+    $("saleTotal").textContent = money(t);
+  };
+  $("qty").addEventListener("input", updateTotal);
+  $("unitPrice").addEventListener("input", updateTotal);
+
+  const show = (msg, ok) => { statusEl.textContent = msg; statusEl.className = "sale-status " + (ok ? "ok" : "err"); };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!SHEET_URL) return show("Connect the Google Sheet first (see the yellow note above).", false);
+    const qty = Math.round(Number($("qty").value));
+    const price = Number($("unitPrice").value);
+    if (!$("saleDate").value) return show("Please enter the sale date.", false);
+    if (!(qty >= 1)) return show("Quantity must be 1 or more.", false);
+    if (!(price > 0)) return show("Please enter the price.", false);
+    if (!$("pin").value.trim()) return show("Please enter your sales PIN.", false);
+
+    const sale = {
+      type: "sale", pin: $("pin").value.trim(), saleDate: $("saleDate").value,
+      productType: $("productType").value, itemDetails: $("itemDetails").value.trim(),
+      qty, unitPrice: price, customerName: $("customerName").value.trim(),
+      phone: $("custPhone").value.trim(), paymentMethod: $("paymentMethod").value,
+      reference: $("reference").value.trim()
+    };
+
+    btn.disabled = true; btn.textContent = "Saving…"; statusEl.textContent = "";
+    try {
+      const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(sale) });
+      const out = await res.json();
+      if (!out.ok) return show(out.error || "Could not save. Please try again.", false);
+
+      try {
+        if ($("rememberPin").checked) localStorage.setItem(PIN_KEY, sale.pin);
+        else localStorage.removeItem(PIN_KEY);
+      } catch (err) {}
+
+      show(`Saved ${out.id} — ${money(out.total)}`, true);
+      const li = document.createElement("li");
+      const left = document.createElement("span");
+      left.textContent = `${out.id} · ${sale.productType}${sale.itemDetails ? " — " + sale.itemDetails : ""} × ${qty}`;
+      const right = document.createElement("strong");
+      right.textContent = money(out.total);
+      li.append(left, right);
+      $("recentList").prepend(li);
+      $("recentCard").hidden = false;
+
+      ["itemDetails", "unitPrice", "customerName", "custPhone", "reference"].forEach(id => $(id).value = "");
+      $("qty").value = 1; updateTotal();
+    } catch (err) {
+      show("Couldn't reach your Google Sheet. Check your internet connection and try again.", false);
+    } finally {
+      btn.disabled = false; btn.textContent = "Save Sale";
+    }
+  });
+}
+</script>
+</body>
+</html>

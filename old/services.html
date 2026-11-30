@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services & Prices | Pushpa's Browtique</title>
+<meta name="description" content="Eyebrow and facial threading services, prices, and hours at Pushpa's Browtique in Mesa, AZ.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="services">
+
+<!-- Menu: comes from js/layout.js (edit it there, once, for every page) -->
+<div id="site-header"></div>
+
+<main>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="section services">
+    <p class="section-eyebrow">Our Craft</p>
+    <h1>Services</h1>
+    <svg class="thread-line" viewBox="0 0 200 30" fill="none" aria-hidden="true">
+      <path class="thread-path" d="M5 22 C 55 4, 145 4, 195 22" stroke="#A97C50" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <p class="section-intro">
+      Precise eyebrow and facial threading with no chemicals or wax. For women only.
+    </p>
+
+    <!-- Change a price here AND in booking.html -->
+    <div class="services-grid">
+      <article class="service-card service-card--featured">
+        <div class="photo" data-photo="images/service-eyebrow.jpg"><img src="images/art/service-eyebrow.svg" alt="Eyebrow threading area"></div>
+        <div class="service-info"><h3>Eyebrow Threading</h3><p class="service-price">$10</p></div>
+      </article>
+      <article class="service-card">
+        <div class="photo" data-photo="images/service-full-face.jpg"><img src="images/art/service-full-face.svg" alt="Full Face threading area"></div>
+        <div class="service-info"><h3>Full Face Threading</h3><p class="service-price">$30</p></div>
+      </article>
+      <article class="service-card">
+        <div class="photo" data-photo="images/service-forehead.jpg"><img src="images/art/service-forehead.svg" alt="Forehead threading area"></div>
+        <div class="service-info"><h3>Forehead Threading</h3><p class="service-price">From $6</p></div>
+      </article>
+      <article class="service-card">
+        <div class="photo" data-photo="images/service-sides.jpg"><img src="images/art/service-sides.svg" alt="Sides threading area"></div>
+        <div class="service-info"><h3>Sides Threading</h3><p class="service-price">From $6</p></div>
+      </article>
+      <article class="service-card">
+        <div class="photo" data-photo="images/service-upper-lip.jpg"><img src="images/art/service-upper-lip.svg" alt="Upper Lip threading area"></div>
+        <div class="service-info"><h3>Upper Lip Threading</h3><p class="service-price">From $6</p></div>
+      </article>
+      <article class="service-card">
+        <div class="photo" data-photo="images/service-chin.jpg"><img src="images/art/service-chin.svg" alt="Chin threading area"></div>
+        <div class="service-info"><h3>Chin Threading</h3><p class="service-price">From $6</p></div>
+      </article>
+    </div>
+
+    <!-- ---- Business Hours ---- -->
+    <div class="hours-panel">
+      <h3>Business Hours</h3>
+      <p id="openStatus" class="open-status">Checking hours…</p>
+      <div class="hours-strip">
+        <div class="hours-chip" data-weekday="0">
+          <span class="chip-day">Sun</span>
+          <span class="chip-time">9 AM–5 PM</span>
+        </div>
+        <div class="hours-chip" data-weekday="1">
+          <span class="chip-day">Mon</span>
+          <span class="chip-time">9 AM–5 PM</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="2">
+          <span class="chip-day">Tue</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="3">
+          <span class="chip-day">Wed</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip hours-chip--closed" data-weekday="4">
+          <span class="chip-day">Thu</span>
+          <span class="chip-time">Closed</span>
+        </div>
+        <div class="hours-chip" data-weekday="5">
+          <span class="chip-day">Fri</span>
+          <span class="chip-time">9 AM–5 PM</span>
+        </div>
+        <div class="hours-chip" data-weekday="6">
+          <span class="chip-day">Sat</span>
+          <span class="chip-time">9 AM–5 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- "Ways to Pay" box: comes from js/layout.js -->
+    <div class="pay-options-slot"></div>
+  </section>
+
+  <!-- ================= BOOK CTA ================= -->
+  <section id="book" class="section book-cta">
+    <h2>Ready to book your appointment?</h2>
+    <p>Reach out online, by phone, text, or WhatsApp — whichever's easiest for you.</p>
+    <div class="hero-actions">
+      <a href="booking.html" class="btn btn-primary">Book Online</a>
+      <a href="tel:+19166738741" class="btn btn-ghost">Call +1-916-673-8741</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer: comes from js/layout.js -->
+<div id="site-footer"></div>
+
+<script src="js/layout.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
