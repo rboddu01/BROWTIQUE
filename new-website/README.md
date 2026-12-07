@@ -61,13 +61,19 @@ double-clicking also works, but a local server is recommended.
 
 ## Share a test preview
 
-For first-time setup, set repository **Settings > Pages > Build and deployment >
-Source** to **GitHub Actions**.
+In repository **Settings > Pages**, choose **Deploy from a branch**, select
+`website-redesign` and `/docs`, then save. The public preview is at
+`https://rboddu01.github.io/BROWTIQUE/`.
 
-Push changes under `new-website/` to the `website-redesign` branch to publish a
-public GitHub Pages preview at `https://rboddu01.github.io/BROWTIQUE/`. The
-deployment workflow excludes `sales-log.html` and `google-sheet-database/` from
-the public preview. Check the GitHub Actions run to confirm deployment completed.
+The `docs/` folder is a public-ready copy of this site, excluding the owner sales
+log, setup files, and starter template. To refresh it after editing the site, run
+this from the repository root, then commit and push:
+
+```bash
+rsync -a --exclude='sales-log.html' --exclude='google-sheet-database/' \
+  --exclude='README.md' --exclude='serve.py' --exclude='_template.html' \
+  new-website/ docs/
+```
 
 ## What to edit first (all placeholders are clearly marked)
 
