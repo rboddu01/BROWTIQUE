@@ -61,6 +61,9 @@ double-clicking also works, but a local server is recommended.
 
 ## Share a test preview
 
+For first-time setup, set repository **Settings > Pages > Build and deployment >
+Source** to **GitHub Actions**.
+
 Push changes under `new-website/` to the `website-redesign` branch to publish a
 public GitHub Pages preview at `https://rboddu01.github.io/BROWTIQUE/`. The
 deployment workflow excludes `sales-log.html` and `google-sheet-database/` from
