@@ -59,6 +59,13 @@ python3 serve.py
 Then visit `http://localhost:8000` in your browser. Opening `index.html` directly by
 double-clicking also works, but a local server is recommended.
 
+## Share a test preview
+
+Push changes under `new-website/` to the `website-redesign` branch to publish a
+public GitHub Pages preview at `https://rboddu01.github.io/BROWTIQUE/`. The
+deployment workflow excludes `sales-log.html` and `google-sheet-database/` from
+the public preview. Check the GitHub Actions run to confirm deployment completed.
+
 ## What to edit first (all placeholders are clearly marked)
 
 - **Business info** — phone, hours, social links: search all three HTML files for

@@ -94,12 +94,13 @@ window.SITE_CONFIG = {
 
   var payHTML =
     '<section class="pay-options" aria-labelledby="payTitle">' +
+    '<p class="pay-kicker">Simple &amp; secure</p>' +
     '<h3 id="payTitle">Ways to Pay</h3>' +
-    '<ul class="pay-list">' +
+    '<div class="pay-list">' +
     PAY_METHODS.map(function (m) {
-      return '<li><strong>' + m[0] + '</strong><span>' + m[1] + '</span></li>';
+      return '<div class="pay-item"><strong>' + m[0] + '</strong><span>' + m[1] + '</span></div>';
     }).join("") +
-    '</ul>' +
+    '</div>' +
     '<a class="btn btn-ghost pay-link-btn" href="https://wa.me/' + BUSINESS.phoneLink.replace("+", "") +
     '?text=' + encodeURIComponent("Hi, could you send me a payment link?") +
     '" target="_blank" rel="noopener">Ask for a payment link</a>' +
