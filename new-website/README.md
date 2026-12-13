@@ -59,20 +59,28 @@ python3 serve.py
 Then visit `http://localhost:8000` in your browser. Opening `index.html` directly by
 double-clicking also works, but a local server is recommended.
 
-## Deploy (GitHub Pages)
+## Deploy (automatic, GitHub Actions)
 
-In repository **Settings > Pages**, choose **Deploy from a branch**, select
-`main` and `/docs`, then save. The public preview is at
-`https://rboddu01.github.io/BROWTIQUE/`.
+Every push to `main` that changes `new-website/` runs the **Deploy website**
+pipeline (`.github/workflows/deploy.yml`):
 
-The `docs/` folder is a public-ready copy of this site, excluding the owner sales
-log, setup files, and starter template. To refresh it after editing the site, run
-this from the repository root, then commit and push:
+1. **Build** – copies `new-website/` into a clean folder, leaving out the owner
+   sales log, Google Sheet setup, template, README and `serve.py`.
+2. **Check** – validates every page, link, image and script. If anything is
+   broken the pipeline stops and the live site is not changed.
+3. **Publish** – puts the checked site on GitHub Pages at
+   `https://rboddu01.github.io/BROWTIQUE/`.
+
+One-time setup: repository **Settings > Pages > Source: GitHub Actions**.
+
+Day to day: edit files in `new-website/`, preview with `python3 serve.py`, then
+commit and push to `main`. Watch progress in the repository's **Actions** tab.
+To re-publish without a change, open **Actions > Deploy website > Run workflow**.
+
+Run the same check locally before pushing:
 
 ```bash
-rsync -a --exclude='sales-log.html' --exclude='google-sheet-database/' \
-  --exclude='README.md' --exclude='serve.py' --exclude='_template.html' \
-  new-website/ docs/
+python3 .github/scripts/check_site.py --source new-website
 ```
 
 ## What to edit first (all placeholders are clearly marked)

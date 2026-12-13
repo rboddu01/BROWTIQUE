@@ -1,0 +1,77 @@
+# Publishes the website to GitHub Pages.
+#
+# Runs on every push to main (and by hand from the Actions tab).
+#   1. Build  - copies new-website/ into a clean folder, leaving out private
+#               owner files (sales log, Google Sheet setup, template, serve.py).
+#   2. Check  - validates the pages, links and JavaScript. If anything is
+#               broken the pipeline stops here and the live site is untouched.
+#   3. Deploy - publishes the checked folder to GitHub Pages.
+#
+# One-time setup: repository Settings > Pages > Source: "GitHub Actions".
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'new-website/**'
+      - '.github/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build the public site
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.DS_Store' \
+            --exclude='sales-log.html' \
+            --exclude='google-sheet-database/' \
+            --exclude='README.md' \
+            --exclude='serve.py' \
+            --exclude='_template.html' \
+            new-website/ _site/
+          echo "Files to publish:" && find _site -type f | sort
+
+      - name: Check pages and links
+        run: python3 .github/scripts/check_site.py _site
+
+      - name: Check JavaScript
+        run: for f in $(find _site -name '*.js'); do node --check "$f" && echo "ok $f"; done
+
+      - name: Package the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
