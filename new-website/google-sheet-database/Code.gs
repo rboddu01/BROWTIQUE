@@ -4,10 +4,12 @@
  * Paste this whole file into Extensions → Apps Script in your
  * Google Sheet. Then follow SETUP-DATABASE.md (step by step).
  *
- * It creates three tabs:
+ * It creates four tabs:
  *   Bookings  – every appointment request from the website
  *   Sales     – every product sale you record on sales-log.html
  *   Summary   – live totals (this month, by product, by payment)
+ *   Sign-ins  – every sign-in to sales-log.html: time, result,
+ *               approximate location, network, device and browser
  *
  * Only YOU can open the sheet. The website can only ADD rows
  * through this script; it can never read customer details.
@@ -37,6 +39,13 @@ var BOOKING_HEADERS = ["Booking Ref", "Status", "Appointment Date", "Time", "Cus
 var SALES_HEADERS = ["Sale ID", "Sale Date", "Customer Name", "Phone", "Product Type",
   "Item Details", "Qty", "Unit Price ($)", "Total ($)", "Payment Method",
   "Chase Ref / Notes", "Recorded At"];
+var SIGNIN_HEADERS = ["Time", "Result", "Action", "Approx. Location", "IP Address",
+  "Network", "Device", "Browser", "Screen"];
+
+// Wrong-PIN protection: after this many wrong PINs, the sales page is
+// locked for LOCK_MINUTES (from every device).
+var MAX_WRONG_PINS = 5;
+var LOCK_MINUTES = 15;
 
 
 /* -------------------------------------------------------------
@@ -67,6 +76,7 @@ function setup() {
   [110, 140, 160, 130, 150, 240, 60, 110, 100, 160, 220, 160].forEach(function (w, i) { s.setColumnWidth(i + 1, w); });
 
   buildSummary_(ss);
+  signinSheet_(ss);
 
   // Secret PIN for the private sales page (change it any time in
   // Project Settings → Script Properties → SALES_PIN).
@@ -103,6 +113,7 @@ function doPost(e) {
     var data = JSON.parse(e.postData.contents || "{}");
     if (data.type === "booking") return json_(saveBooking_(data));
     if (data.type === "sale") return json_(saveSale_(data));
+    if (data.type === "signin") return json_(checkPin_(data, "Sign in"));
     return json_({ ok: false, error: "Unknown request." });
   } catch (err) {
     return json_({ ok: false, error: "Could not save. Please try again." });
@@ -156,8 +167,8 @@ function takenTimes_(date) {
 
 /* ------------------------- Sales ------------------------ */
 function saveSale_(d) {
-  var pin = PropertiesService.getScriptProperties().getProperty("SALES_PIN");
-  if (!pin || String(d.pin || "") !== pin) return { ok: false, error: "Wrong PIN." };
+  var check = checkPin_(d, "Save sale");
+  if (!check.ok) return check;
 
   var type = PRODUCT_TYPES.indexOf(d.productType) !== -1 ? d.productType : "Other";
   var method = PAYMENT_METHODS.indexOf(d.paymentMethod) !== -1 ? d.paymentMethod : "Other";
@@ -173,6 +184,77 @@ function saveSale_(d) {
     clean_(d.customerName, 80), clean_(d.phone, 30), type, clean_(d.itemDetails, 200),
     qty, price, qty * price, method, clean_(d.reference, 200), new Date()]);
   return { ok: true, id: id, total: qty * price };
+}
+
+
+/* ---------------------- Sign-ins ----------------------- */
+// Checks the PIN, blocks guessing, and writes a row to Sign-ins.
+// Sign-ins are always logged; sale saves are logged only when the PIN fails.
+function checkPin_(d, action) {
+  var cache = CacheService.getScriptCache();
+  var fails = Number(cache.get("wrongPins") || 0);
+  var pin = PropertiesService.getScriptProperties().getProperty("SALES_PIN");
+
+  if (fails >= MAX_WRONG_PINS) {
+    logSignin_(d, "Blocked (locked)", action);
+    return { ok: false, locked: true,
+      error: "Too many wrong PINs. The sales page is locked for " + LOCK_MINUTES + " minutes." };
+  }
+  if (!pin || String(d.pin || "") !== pin) {
+    cache.put("wrongPins", String(fails + 1), LOCK_MINUTES * 60);
+    logSignin_(d, "Wrong PIN", action);
+    var left = MAX_WRONG_PINS - fails - 1;
+    return { ok: false, error: left > 0 ? "Wrong PIN. " + left + (left === 1 ? " try" : " tries") + " left." :
+      "Wrong PIN. The sales page is now locked for " + LOCK_MINUTES + " minutes." };
+  }
+  cache.remove("wrongPins");
+  if (action === "Sign in") logSignin_(d, "Success", d.remembered ? "Sign in (remembered PIN)" : "Sign in");
+  return { ok: true };
+}
+
+function logSignin_(d, result, action) {
+  var c = d.client || {};
+  var place = [c.city, c.region, c.country].map(function (x) { return clean_(x, 60); })
+    .filter(String).join(", ") || "Unknown";
+  var ua = String(c.userAgent || "");
+  signinSheet_(SpreadsheetApp.getActive()).appendRow([new Date(), result, action, place,
+    clean_(c.ip, 45) || "Unknown", clean_(c.network, 100), deviceOf_(ua), browserOf_(ua),
+    clean_(c.screen, 20)]);
+}
+
+function signinSheet_(ss) {
+  var sh = ss.getSheetByName("Sign-ins");
+  if (sh) return sh;
+  sh = getOrCreateSheet_(ss, "Sign-ins", SIGNIN_HEADERS, "#3D4B5C");
+  sh.getRange("A2:A").setNumberFormat("mmm d, yyyy h:mm:ss am/pm");
+  [170, 130, 190, 220, 140, 200, 110, 110, 90].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+  var red = SpreadsheetApp.newConditionalFormatRule().whenTextStartsWith("Wrong")
+    .setBackground("#F8D7DA").setRanges([sh.getRange("B2:B")]).build();
+  var blocked = SpreadsheetApp.newConditionalFormatRule().whenTextStartsWith("Blocked")
+    .setBackground("#E06666").setFontColor("#FFFFFF").setRanges([sh.getRange("B2:B")]).build();
+  sh.setConditionalFormatRules([red, blocked]);
+  return sh;
+}
+
+function deviceOf_(ua) {
+  if (/iPhone/.test(ua)) return "iPhone";
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && /Mobile/.test(ua))) return "iPad";
+  if (/Android/.test(ua)) return /Mobile/.test(ua) ? "Android phone" : "Android tablet";
+  if (/CrOS/.test(ua)) return "Chromebook";
+  if (/Macintosh/.test(ua)) return "Mac";
+  if (/Windows/.test(ua)) return "Windows PC";
+  if (/Linux/.test(ua)) return "Linux PC";
+  return ua ? "Other" : "Unknown";
+}
+
+function browserOf_(ua) {
+  if (/Edg\//.test(ua)) return "Edge";
+  if (/SamsungBrowser/.test(ua)) return "Samsung Internet";
+  if (/OPR\//.test(ua)) return "Opera";
+  if (/Firefox|FxiOS/.test(ua)) return "Firefox";
+  if (/Chrome|CriOS/.test(ua)) return "Chrome";
+  if (/Safari/.test(ua)) return "Safari";
+  return ua ? "Other" : "Unknown";
 }
 
 

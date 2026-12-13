@@ -97,6 +97,32 @@ Drag the updated website folder onto your Netlify site again (app.netlify.com �
 - **Add a product type or payment method:** edit `PRODUCT_TYPES` / `PAYMENT_METHODS` in `Code.gs`,
   run **setup** again (it keeps your data), redeploy as above, and add the same option to `sales-log.html`.
 
+## Sign-in log (who signed in to the sales page, and from where)
+
+Every sign-in to `sales-log.html` is added to the **Sign-ins** tab: time, result
+(Success / Wrong PIN / Blocked), approximate location (city, region, country), IP
+address, internet provider, device, browser and screen size. Wrong PINs are shaded
+pink; blocked attempts are red.
+
+After **5 wrong PINs** the sales page locks for **15 minutes** on every device, so
+nobody can guess your PIN. Change these numbers with `MAX_WRONG_PINS` and
+`LOCK_MINUTES` at the top of `Code.gs`.
+
+**To switch it on (one time, about 3 minutes):**
+1. Open your Google Sheet → **Extensions → Apps Script**.
+2. Select everything in `Code.gs`, delete it, and paste in the new `Code.gs` from this folder. Click 💾 **Save**.
+3. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy.**
+   The web address stays the same, so the website needs no change.
+4. Open `sales-log.html` and sign in. A **Sign-ins** tab appears with your first row.
+
+Location comes from the device's internet connection, so it is approximate (usually
+the right city, sometimes a nearby one) and shows the mobile carrier's location on
+cellular data or the VPN's location when a VPN is on. Location is looked up with the free
+GeoJS service.
+
+**Spot trouble:** a "Wrong PIN" or "Blocked" row from a place or device you don't
+recognise means someone is trying your PIN. Change it (see above).
+
 ## Good to know
 - Customer names, phones and emails are personal information. Don't share the sheet publicly.
 - Google's free limits are far above what a single studio uses.

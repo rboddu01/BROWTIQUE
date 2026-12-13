@@ -30,6 +30,8 @@
 .recent{list-style:none;display:grid;gap:.5rem}
 .recent li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .8rem;background:var(--cream-alt);border-radius:10px;font-size:.92rem}
 .not-connected{background:#FFF4D6;border:1px solid #E8D3A0;border-radius:12px;padding:14px 16px;margin-bottom:1.2rem}
+.signed-in{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;font-size:.92rem}
+.link-btn{background:none;border:0;color:var(--wine);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 .2rem}
 @media (max-width:600px){.sale-grid{grid-template-columns:1fr}.sale-card{padding:20px}}
 </style>
 </head>
@@ -49,7 +51,20 @@
     <code>js/layout.js</code> (see <code>google-sheet-database/SETUP-DATABASE.md</code>), then reload this page.
   </div>
 
-  <form class="sale-card" id="saleForm" novalidate>
+  <form class="sale-card" id="signinForm" novalidate>
+    <h2 style="font-size:1.25rem;margin-bottom:.8rem">Sign in</h2>
+    <div class="sale-field">
+      <label for="pin">Your sales PIN *</label>
+      <input type="password" id="pin" inputmode="numeric" autocomplete="off" required>
+    </div>
+    <label class="remember"><input type="checkbox" id="rememberPin"> Remember PIN on this device</label>
+    <button type="submit" class="btn btn-primary" id="signinBtn">Sign In</button>
+    <p class="sale-status" id="signinStatus" role="status"></p>
+    <p style="font-size:.85rem;margin-top:.6rem">Each sign-in is recorded in the <strong>Sign-ins</strong> tab of your Google Sheet with the time, approximate location, device and browser.</p>
+  </form>
+
+  <form class="sale-card" id="saleForm" novalidate hidden>
+    <div class="signed-in"><span>Signed in</span><button type="button" class="link-btn" id="signOut">Sign out</button></div>
     <div class="sale-grid">
       <div class="sale-field">
         <label for="saleDate">Sale date *</label>
@@ -103,12 +118,6 @@
 
     <div class="sale-total"><span>Sale total</span><strong id="saleTotal">$0.00</strong></div>
 
-    <div class="sale-field">
-      <label for="pin">Your sales PIN *</label>
-      <input type="password" id="pin" inputmode="numeric" autocomplete="off" required>
-    </div>
-    <label class="remember"><input type="checkbox" id="rememberPin"> Remember PIN on this device</label>
-
     <button type="submit" class="btn btn-primary" id="saveBtn">Save Sale</button>
     <p class="sale-status" id="saleStatus" role="status"></p>
   </form>
@@ -131,6 +140,24 @@
   const PIN_KEY = "pb_sales_pin";
   const $ = id => document.getElementById(id);
   const form = $("saleForm"), statusEl = $("saleStatus"), btn = $("saveBtn");
+  const signinForm = $("signinForm"), signinStatus = $("signinStatus"), signinBtn = $("signinBtn");
+  let pin = "";
+
+  // Approximate location of this device's internet connection (city level),
+  // looked up once per visit for the Sign-ins log. Never blocks signing in.
+  let clientInfo = null;
+  const getClient = async () => {
+    if (clientInfo) return clientInfo;
+    const info = { userAgent: navigator.userAgent, screen: `${screen.width}x${screen.height}` };
+    try {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+      const g = await (await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: ctl.signal })).json();
+      clearTimeout(t);
+      Object.assign(info, { ip: g.ip, city: g.city, region: g.region, country: g.country, network: g.organization_name });
+    } catch (e) {}
+    return (clientInfo = info);
+  };
+  const post = async body => (await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(body) })).json();
 
   const today = () => {
     const d = new Date(), p = n => String(n).padStart(2, "0");
@@ -139,9 +166,50 @@
   $("saleDate").value = today();
   if (!SHEET_URL) { $("notConnected").hidden = false; }
 
+  const signinShow = (msg, ok) => { signinStatus.textContent = msg; signinStatus.className = "sale-status " + (ok ? "ok" : "err"); };
+  const setSignedIn = on => {
+    signinForm.hidden = on; form.hidden = !on;
+    if (!on) { pin = ""; $("pin").value = ""; }
+  };
+
+  const signIn = async remembered => {
+    if (!SHEET_URL) return signinShow("Connect the Google Sheet first (see the yellow note above).", false);
+    const entered = $("pin").value.trim();
+    if (!entered) return signinShow("Please enter your sales PIN.", false);
+    signinBtn.disabled = true; signinBtn.textContent = "Signing in…"; signinStatus.textContent = "";
+    try {
+      const out = await post({ type: "signin", pin: entered, remembered: !!remembered, client: await getClient() });
+      // An older Google Sheet script doesn't know about sign-ins yet: let the owner
+      // through (each sale still checks the PIN) and say what to update.
+      const oldScript = !out.ok && out.error === "Unknown request.";
+      if (!out.ok && !oldScript) {
+        if (remembered && /^Wrong PIN/.test(out.error || "")) { try { localStorage.removeItem(PIN_KEY); } catch (e) {} $("rememberPin").checked = false; }
+        return signinShow(out.error || "Could not sign in.", false);
+      }
+      if (oldScript) show("Sign-ins aren't being logged yet: paste the new Code.gs into Apps Script and redeploy (see SETUP-DATABASE.md).", false);
+      pin = entered;
+      try {
+        if ($("rememberPin").checked) localStorage.setItem(PIN_KEY, pin);
+        else localStorage.removeItem(PIN_KEY);
+      } catch (e) {}
+      setSignedIn(true);
+    } catch (e) {
+      signinShow("Couldn't reach your Google Sheet. Check your internet connection and try again.", false);
+    } finally {
+      signinBtn.disabled = false; signinBtn.textContent = "Sign In";
+    }
+  };
+  signinForm.addEventListener("submit", e => { e.preventDefault(); signIn(false); });
+  $("signOut").addEventListener("click", () => {
+    try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+    $("rememberPin").checked = false;
+    setSignedIn(false);
+    signinShow("Signed out.", true);
+  });
+
   try {
     const saved = localStorage.getItem(PIN_KEY);
-    if (saved) { $("pin").value = saved; $("rememberPin").checked = true; }
+    if (saved) { $("pin").value = saved; $("rememberPin").checked = true; signIn(true); }
   } catch (e) {}
 
   const money = n => "$" + (Math.round(n * 100) / 100).toFixed(2);
@@ -162,10 +230,10 @@
     if (!$("saleDate").value) return show("Please enter the sale date.", false);
     if (!(qty >= 1)) return show("Quantity must be 1 or more.", false);
     if (!(price > 0)) return show("Please enter the price.", false);
-    if (!$("pin").value.trim()) return show("Please enter your sales PIN.", false);
+    if (!pin) { setSignedIn(false); return signinShow("Please sign in again.", false); }
 
     const sale = {
-      type: "sale", pin: $("pin").value.trim(), saleDate: $("saleDate").value,
+      type: "sale", pin, client: clientInfo || undefined, saleDate: $("saleDate").value,
       productType: $("productType").value, itemDetails: $("itemDetails").value.trim(),
       qty, unitPrice: price, customerName: $("customerName").value.trim(),
       phone: $("custPhone").value.trim(), paymentMethod: $("paymentMethod").value,
@@ -174,14 +242,11 @@
 
     btn.disabled = true; btn.textContent = "Saving…"; statusEl.textContent = "";
     try {
-      const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(sale) });
-      const out = await res.json();
-      if (!out.ok) return show(out.error || "Could not save. Please try again.", false);
-
-      try {
-        if ($("rememberPin").checked) localStorage.setItem(PIN_KEY, sale.pin);
-        else localStorage.removeItem(PIN_KEY);
-      } catch (err) {}
+      const out = await post(sale);
+      if (!out.ok) {
+        if (/PIN/.test(out.error || "")) { setSignedIn(false); return signinShow(out.error, false); }
+        return show(out.error || "Could not save. Please try again.", false);
+      }
 
       show(`Saved ${out.id} — ${money(out.total)}`, true);
       const li = document.createElement("li");

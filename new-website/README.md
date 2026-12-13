@@ -15,7 +15,8 @@ Every section is its own page:
 - `contact.html` — phone, text, WhatsApp, address, hours
 - `location.html` — map, directions, weather
 - `booking.html` — appointment request form
-- `sales-log.html` — **owner only** (not in the menu): record product sales into your Google Sheet
+- `sales-log.html` — **owner only** (not in the menu): sign in with your PIN, then record product sales into your Google Sheet. Every sign-in is logged in the sheet's **Sign-ins** tab
+- `privacy.html` — privacy notice (linked in the footer)
 - `_template.html` — blank starter page to copy when you want a new page
 
 ## How the template works
@@ -36,6 +37,25 @@ Bookings from the website and the sales you record on `sales-log.html` are saved
 private Google Sheet (tabs: Bookings, Sales, Summary). One-time setup:
 **`google-sheet-database/SETUP-DATABASE.md`**. Until it's connected, the booking form
 runs in test mode.
+
+## Visitor tracking (Google Analytics)
+
+The site is ready for Google Analytics. Tracking switches on once you paste your
+Measurement ID into `analyticsId` in `js/layout.js`. It records page views
+(approximate city and country, device, and how visitors found the site) and these actions:
+`booking_submitted`, `call_click`, `text_click`, `whatsapp_click` and `directions_click`.
+It never runs on `sales-log.html` or when you preview on your own computer.
+Visitors are told about it on `privacy.html`, which is linked in the footer.
+
+One-time setup:
+1. Go to https://analytics.google.com, sign in, and choose **Start measuring**.
+2. Account name: *Pushpa's Browtique* → Property name: *Website*, time zone
+   *(GMT-07:00) Arizona*, currency *USD* → business details → **Create**.
+3. Choose **Web**, enter `rboddu01.github.io`, stream name *Website* → **Create stream**.
+4. Copy the **Measurement ID** (`G-…`) and paste it between the quotes of
+   `analyticsId` in `js/layout.js`. Then commit and push.
+5. To see live visitors, open **Reports → Realtime**. For where they came from, open **Reports →
+   User attributes → Demographic details** (country and city).
 
 ## Ways to Pay box
 

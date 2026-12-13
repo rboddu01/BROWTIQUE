@@ -339,6 +339,7 @@ function to24Hour(label) {
 }
 
 function showConfirmation(b) {
+  if (window.trackEvent) window.trackEvent("booking_submitted", { services: b.services.length, value: b.total, currency: "USD" });
   form.style.display = "none";
   confirmation.style.display = "block";
   document.getElementById("confirmName").textContent = b.fullName;
