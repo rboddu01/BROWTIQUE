@@ -59,10 +59,10 @@ python3 serve.py
 Then visit `http://localhost:8000` in your browser. Opening `index.html` directly by
 double-clicking also works, but a local server is recommended.
 
-## Share a test preview
+## Deploy (GitHub Pages)
 
 In repository **Settings > Pages**, choose **Deploy from a branch**, select
-`website-redesign` and `/docs`, then save. The public preview is at
+`main` and `/docs`, then save. The public preview is at
 `https://rboddu01.github.io/BROWTIQUE/`.
 
 The `docs/` folder is a public-ready copy of this site, excluding the owner sales
